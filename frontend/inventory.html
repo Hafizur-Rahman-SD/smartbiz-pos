@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBiz POS - Inventory Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { outfit: ['Outfit', 'sans-serif'] } } } }
+  </script>
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: rgba(30, 41, 59, 0.3); }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.5); border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex" data-page-label="Inventory">
+
+  <aside class="w-64 bg-slate-900 border-r border-slate-800 shrink-0 flex flex-col justify-between hidden md:flex">
+    <div class="p-6">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="h-9 w-9 rounded-lg bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center shadow-md shadow-indigo-500/10">
+          <svg class="h-4.5 w-4.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <span class="font-bold text-lg text-white">SmartBiz POS</span>
+      </div>
+      <nav class="space-y-1">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" /></svg>
+          Dashboard
+        </a>
+        <a href="inventory.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-violet-600/10 text-violet-400 font-semibold text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+          Inventory
+        </a>
+        <a href="pos.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+          POS Terminal
+        </a>
+        <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+          Analytics
+        </a>
+      </nav>
+    </div>
+    <div class="p-6 border-t border-slate-800/60">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="h-10 w-10 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-sm font-bold text-white">H</div>
+        <div class="min-w-0">
+          <h4 class="text-sm font-bold text-slate-200 truncate">Hafizur Rahman</h4>
+          <p class="text-xs text-slate-500 truncate">Developer & Owner</p>
+        </div>
+      </div>
+      <button type="button" onclick="signOut()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-all border border-slate-700 flex items-center justify-center gap-2 active:scale-95">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col min-w-0 bg-slate-950 overflow-y-auto scrollbar-thin">
+    <header class="h-20 border-b border-slate-800/60 px-6 md:px-8 flex items-center justify-between shrink-0 bg-slate-900/40">
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-white" id="pageShopTitle">Inventory Management</h2>
+        <p class="text-xs text-slate-500 mt-0.5 hidden sm:block" id="headerSubtitle">Managed by Hafizur Rahman</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:flex items-center gap-3 bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-2">
+          <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-xs font-bold">H</div>
+          <span class="text-sm font-semibold text-slate-200">Hafizur Rahman</span>
+        </div>
+        <button type="button" onclick="signOut()" class="md:hidden text-xs font-semibold bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="p-6 md:p-8 max-w-7xl w-full mx-auto space-y-8 flex-1">
+      <div class="flex flex-col sm:flex-row gap-4 items-center justify-between bg-slate-900/20 p-5 rounded-2xl border border-slate-800/80">
+        <div class="relative w-full sm:max-w-xs">
+          <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-500">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          </span>
+          <input type="text" id="searchBar" class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-violet-500 transition-colors text-sm" placeholder="Search by name or barcode...">
+        </div>
+        <button type="button" onclick="openProductModal()" class="w-full sm:w-auto bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold px-6 py-2.5 rounded-xl transition-all shadow-md shadow-indigo-600/10 flex items-center justify-center gap-2 active:scale-95 text-sm">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" /></svg>
+          Add New Product
+        </button>
+      </div>
+
+      <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full border-collapse text-left text-sm text-slate-300">
+            <thead class="bg-slate-900/80 text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="px-6 py-4">Product Name</th>
+                <th class="px-6 py-4">Barcode</th>
+                <th class="px-6 py-4 text-right" data-owner-only>Buying Cost</th>
+                <th class="px-6 py-4 text-right">Selling Price</th>
+                <th class="px-6 py-4 text-center">Initial Stock</th>
+                <th class="px-6 py-4 text-center">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="productTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="productModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm hidden">
+    <div class="bg-slate-900 border border-slate-800 max-w-xl w-full mx-4 rounded-2xl overflow-hidden shadow-2xl relative transition-all duration-300 transform scale-95 opacity-0" id="productModalCard">
+      <div class="px-8 py-5 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white" id="modalTitle">Add New Product</h3>
+        <button type="button" onclick="closeProductModal()" class="text-slate-400 hover:text-white transition-colors">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <form id="productForm" class="p-8 space-y-6">
+        <input type="hidden" id="form-product-id">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="md:col-span-2">
+            <label for="form-name" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Product Name *</label>
+            <input type="text" id="form-name" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 text-sm" placeholder="Premium Basmati Rice">
+          </div>
+          <div class="md:col-span-2">
+            <label for="form-barcode" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Barcode</label>
+            <input type="text" id="form-barcode" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 text-sm" placeholder="8801234567890">
+          </div>
+          <div id="form-cost-wrap" data-owner-only>
+            <label for="form-cost" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Buying Cost ($) *</label>
+            <input type="number" step="0.01" min="0" id="form-cost" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 text-sm" placeholder="45.00">
+          </div>
+          <div>
+            <label for="form-price" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Selling Price ($) *</label>
+            <input type="number" step="0.01" min="0" id="form-price" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 text-sm" placeholder="62.50">
+          </div>
+          <div class="md:col-span-2">
+            <label for="form-stock" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Initial Stock *</label>
+            <input type="number" min="0" id="form-stock" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-slate-200 focus:outline-none focus:border-violet-500 text-sm" placeholder="100">
+          </div>
+        </div>
+        <button type="submit" id="btn-form-submit" class="w-full bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold py-3 rounded-xl transition-all shadow-md active:scale-95 text-sm">
+          Create Product
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app-shell.js"></script>
+  <script src="assets/js/inventory.js"></script>
+</body>
+</html>

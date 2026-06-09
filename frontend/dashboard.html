@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBiz POS - Dashboard Overview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { outfit: ['Outfit', 'sans-serif'] } } } }
+  </script>
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: rgba(30, 41, 59, 0.3); }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.5); border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex" data-page-label="Dashboard">
+
+  <aside class="w-64 bg-slate-900 border-r border-slate-800 shrink-0 flex flex-col justify-between hidden md:flex">
+    <div class="p-6">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="h-9 w-9 rounded-lg bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center shadow-md shadow-indigo-500/10">
+          <svg class="h-4.5 w-4.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <span class="font-bold text-lg text-white">SmartBiz POS</span>
+      </div>
+      <nav class="space-y-1">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-violet-600/10 text-violet-400 font-semibold text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" /></svg>
+          Dashboard
+        </a>
+        <a href="inventory.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+          Inventory
+        </a>
+        <a href="pos.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+          POS Terminal
+        </a>
+        <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+          Analytics
+        </a>
+      </nav>
+    </div>
+    <div class="p-6 border-t border-slate-800/60">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="h-10 w-10 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-sm font-bold text-white">H</div>
+        <div class="min-w-0">
+          <h4 class="text-sm font-bold text-slate-200 truncate">Hafizur Rahman</h4>
+          <p class="text-xs text-slate-500 truncate" data-user-role>Owner Dashboard</p>
+        </div>
+      </div>
+      <p class="text-[10px] text-slate-600 mb-3 truncate" data-shop-name>ASHSolution HQ</p>
+      <button type="button" onclick="signOut()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-all border border-slate-700 flex items-center justify-center gap-2 active:scale-95">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col min-w-0 bg-slate-950 overflow-y-auto scrollbar-thin">
+    <header class="h-20 border-b border-slate-800/60 px-6 md:px-8 flex items-center justify-between shrink-0 bg-slate-900/40">
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-white" id="pageShopTitle">Dashboard Overview</h2>
+        <p class="text-xs text-slate-500 mt-0.5 hidden sm:block" id="headerSubtitle">Managed by Hafizur Rahman</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:flex items-center gap-3 bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-2">
+          <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-xs font-bold">H</div>
+          <span class="text-sm font-semibold text-slate-200">Hafizur Rahman</span>
+        </div>
+        <button type="button" onclick="signOut()" class="md:hidden text-xs font-semibold bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg">Sign Out</button>
+      </div>
+    </header>
+
+    <div class="p-6 md:p-8 max-w-7xl w-full mx-auto space-y-8 flex-1">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-6">
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-5 shadow-lg">
+          <div class="h-12 w-12 rounded-xl bg-emerald-600/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M12 16v1M10 12h4" /></svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Revenue</p>
+            <h3 class="text-2xl font-extrabold text-white mt-1" id="metric-revenue">$0</h3>
+          </div>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-5 shadow-lg">
+          <div class="h-12 w-12 rounded-xl bg-violet-600/10 border border-violet-500/20 flex items-center justify-center text-violet-400">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Products</p>
+            <h3 class="text-2xl font-extrabold text-white mt-1" id="metric-active-products">0</h3>
+          </div>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-5 shadow-lg">
+          <div class="h-12 w-12 rounded-xl bg-amber-600/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Low Stock Items</p>
+            <h3 class="text-2xl font-extrabold text-white mt-1" id="metric-low-stock">0</h3>
+          </div>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-5 shadow-lg">
+          <div class="h-12 w-12 rounded-xl bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Invoices</p>
+            <h3 class="text-2xl font-extrabold text-white mt-1" id="metric-invoices">0</h3>
+          </div>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 flex items-center gap-5 shadow-lg" data-owner-only>
+          <div class="h-12 w-12 rounded-xl bg-fuchsia-600/10 border border-fuchsia-500/20 flex items-center justify-center text-fuchsia-400">
+            <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Inventory Profit</p>
+            <h3 class="text-2xl font-extrabold text-white mt-1" id="metric-profit">$0.00</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-6 py-5 border-b border-slate-800 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-white">Recent Sales Activity</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Latest transactions across all terminals</p>
+          </div>
+          <a href="pos.html" class="text-xs font-bold text-violet-400 hover:text-violet-300 transition-colors">Open POS →</a>
+        </div>
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full border-collapse text-left text-sm text-slate-300">
+            <thead class="bg-slate-900/80 text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="px-6 py-4">Invoice</th>
+                <th class="px-6 py-4">Customer</th>
+                <th class="px-6 py-4 text-center">Items</th>
+                <th class="px-6 py-4 text-right">Total</th>
+                <th class="px-6 py-4 text-center">Payment</th>
+                <th class="px-6 py-4 text-center">Status</th>
+                <th class="px-6 py-4 text-right">Time</th>
+              </tr>
+            </thead>
+            <tbody id="recentSalesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app-shell.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

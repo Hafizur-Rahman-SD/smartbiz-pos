@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBiz POS - Analytics & Reports</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { outfit: ['Outfit', 'sans-serif'] } } } }
+  </script>
+  <style>
+    body { font-family: 'Outfit', sans-serif; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: rgba(30, 41, 59, 0.3); }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(100, 116, 139, 0.5); border-radius: 4px; }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex" data-page-label="Analytics">
+
+  <aside class="w-64 bg-slate-900 border-r border-slate-800 shrink-0 flex flex-col justify-between hidden md:flex">
+    <div class="p-6">
+      <div class="flex items-center gap-3 mb-10">
+        <div class="h-9 w-9 rounded-lg bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center shadow-md shadow-indigo-500/10">
+          <svg class="h-4.5 w-4.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <span class="font-bold text-lg text-white">SmartBiz POS</span>
+      </div>
+      <nav class="space-y-1">
+        <a href="dashboard.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" /></svg>
+          Dashboard
+        </a>
+        <a href="inventory.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+          Inventory
+        </a>
+        <a href="pos.html" class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-800/50 hover:text-slate-200 text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+          POS Terminal
+        </a>
+        <a href="analytics.html" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-violet-600/10 text-violet-400 font-semibold text-sm transition-all">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+          Analytics
+        </a>
+      </nav>
+    </div>
+    <div class="p-6 border-t border-slate-800/60">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="h-10 w-10 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-sm font-bold text-white">H</div>
+        <div class="min-w-0">
+          <h4 class="text-sm font-bold text-slate-200 truncate">Hafizur Rahman</h4>
+          <p class="text-xs text-slate-500 truncate">Developer & Owner</p>
+        </div>
+      </div>
+      <button type="button" onclick="signOut()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-semibold py-2.5 px-4 rounded-xl text-xs transition-all border border-slate-700 flex items-center justify-center gap-2 active:scale-95">
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" /></svg>
+        Sign Out
+      </button>
+    </div>
+  </aside>
+
+  <main class="flex-1 flex flex-col min-w-0 bg-slate-950 overflow-y-auto scrollbar-thin">
+    <header class="h-20 border-b border-slate-800/60 px-6 md:px-8 flex items-center justify-between shrink-0 bg-slate-900/40">
+      <div>
+        <h2 class="text-xl font-bold tracking-tight text-white" id="pageShopTitle">Analytics & Reports</h2>
+        <p class="text-xs text-slate-500 mt-0.5 hidden sm:block" id="headerSubtitle">Managed by Hafizur Rahman</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <button type="button" id="btnExportCsv" class="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold px-5 py-2.5 rounded-xl transition-all shadow-md shadow-indigo-600/10 active:scale-95 text-sm flex items-center gap-2">
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+          Export Report (CSV)
+        </button>
+        <div class="hidden sm:flex items-center gap-3 bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-2">
+          <div class="h-8 w-8 rounded-full bg-gradient-to-tr from-violet-600 to-indigo-600 flex items-center justify-center text-xs font-bold">H</div>
+          <span class="text-sm font-semibold text-slate-200">Hafizur Rahman</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="p-6 md:p-8 max-w-7xl w-full mx-auto space-y-8 flex-1">
+      <!-- Month-on-Month Profit -->
+      <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-6 py-5 border-b border-slate-800">
+          <h3 class="text-base font-bold text-white">Month-on-Month Profit</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Revenue growth trend — January to June 2026</p>
+        </div>
+        <div id="monthlyProfitChart" class="p-6 space-y-5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+        <!-- Top Selling Items -->
+        <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+          <div class="px-6 py-5 border-b border-slate-800">
+            <h3 class="text-base font-bold text-white">Top Selling Items</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Best performers by units sold this quarter</p>
+          </div>
+          <div id="topSellingChart" class="p-6"></div>
+        </div>
+
+        <!-- Supplier Status -->
+        <div class="bg-slate-900/30 border border-slate-800/80 rounded-2xl overflow-hidden shadow-xl">
+          <div class="px-6 py-5 border-b border-slate-800">
+            <h3 class="text-base font-bold text-white">Supplier Status</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Fulfillment rates across active suppliers</p>
+          </div>
+          <div id="supplierChart" class="p-6 space-y-4"></div>
+        </div>
+      </div>
+
+      <!-- Summary Stats Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 text-center">
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Avg. Daily Sales</p>
+          <p class="text-3xl font-extrabold text-emerald-400 mt-2" id="statAvgDaily">$1,506</p>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 text-center" data-owner-only>
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Profit Margin</p>
+          <p class="text-3xl font-extrabold text-violet-400 mt-2" id="statProfitMargin">24.8%</p>
+        </div>
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 text-center">
+          <p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Return Rate</p>
+          <p class="text-3xl font-extrabold text-amber-400 mt-2" id="statReturnRate">1.2%</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/storage.js"></script>
+  <script src="assets/js/app-shell.js"></script>
+  <script src="assets/js/analytics.js"></script>
+</body>
+</html>
