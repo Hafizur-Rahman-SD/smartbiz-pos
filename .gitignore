@@ -7,6 +7,8 @@ node_modules/
 backend/node_modules/
 frontend/node_modules/
 /.tools/
+/apps/api/target/
+/apps/web/.next/
 
 # Environment variables & Secret Keys (ডাটাবেস পাসওয়ার্ড ও সিক্রেট কী লক করা হলো)
 .env*

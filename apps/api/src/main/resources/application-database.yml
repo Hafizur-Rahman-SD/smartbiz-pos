@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 0
+      connection-timeout: 5000
+  flyway:
+    enabled: ${SMARTBIZ_FLYWAY_ENABLED:false}
+    default-schema: smartbiz
+    schemas: smartbiz
+    locations: classpath:db/migration
+    clean-disabled: true
+    baseline-on-migrate: false
+    validate-migration-naming: true
+    placeholder-replacement: false
+
+management:
+  endpoint:
+    health:
+      group:
+        readiness:
+          include: readinessState,db
