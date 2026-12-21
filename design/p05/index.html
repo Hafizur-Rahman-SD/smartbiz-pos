@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive design preview for the SmartBiz retail point of sale.">
+  <title>SmartBiz POS · Design preview</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="preview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace" id="skip-link">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#pos" aria-label="SmartBiz POS">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>SmartBiz<span class="brand-suffix"> POS</span></span>
+      </a>
+      <nav id="navigation" aria-label="Workspace"></nav>
+      <a class="profile" href="#sign-in" id="profile">
+        <span class="avatar" aria-hidden="true">SR</span>
+        <span><strong id="profile-name">Sadia Rahman</strong><small id="profile-role">Owner</small></span>
+        <span class="profile-arrow" aria-hidden="true">↗</span>
+      </a>
+    </aside>
+    <div class="app-content">
+      <header class="topbar">
+        <div class="store">
+          <span class="store-mark" aria-hidden="true"><span class="icon icon-store"></span></span>
+          <div><strong id="store-name">Greenway Grocery</strong><small id="store-location">Dhaka · Main counter</small></div>
+        </div>
+        <div class="topbar-controls">
+          <span class="preview-label" id="preview-label">Design preview</span>
+          <fieldset class="role-control" id="role-control">
+            <legend class="sr-only" id="role-legend">Preview role</legend>
+            <input type="radio" id="role-owner" name="role" value="owner" checked><label for="role-owner" id="owner-label">Owner</label>
+            <input type="radio" id="role-cashier" name="role" value="cashier"><label for="role-cashier" id="cashier-label">Cashier</label>
+          </fieldset>
+          <button class="icon-button language-button" type="button" data-action="language" id="language-button" aria-label="Switch to Bangla" lang="bn">বাং</button>
+          <button class="icon-button" type="button" data-action="theme" id="theme-button" aria-label="Use dark theme" aria-pressed="false"><span class="icon icon-moon" aria-hidden="true"></span></button>
+        </div>
+      </header>
+      <main id="workspace" tabindex="-1"></main>
+    </div>
+  </div>
+  <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
+  <dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-content"></div></dialog>
+  <div id="print-content" hidden></div>
+  <noscript>This design preview needs JavaScript to display the checkout screens.</noscript>
+</body>
+</html>
