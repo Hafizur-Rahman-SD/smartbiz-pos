@@ -28,4 +28,14 @@ To verify both services with temporary ports, run `node scripts/smoke-foundation
 
 The default backend profile runs the foundation without a database. To enable PostgreSQL on a verified development target, activate the `database` Spring profile and set `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME` and `SPRING_DATASOURCE_PASSWORD` in the process environment. Follow the [database migration guide](../database/README.md) for the Neon direct endpoint and TLS settings. `SMARTBIZ_FLYWAY_ENABLED=true` applies the packaged P04 migrations. Leave migrations disabled for runtime connections after the migration step. The database profile's readiness check includes PostgreSQL connectivity.
 
-GitHub Actions verifies the Maven build, runs lint and builds Next.js, then exercises both services on loopback. Authentication, tenant session context and production proxy configuration follow in their respective phases.
+GitHub Actions verifies the Maven build, runs lint and builds Next.js, then exercises both services on loopback.
+
+## P07 identity and tenant access
+
+With the `database` profile, `/api/v1/auth/csrf` issues the token and header name for browser mutations. Verified accounts with a BCrypt password can log in through `/api/v1/auth/login`. Fetch a fresh CSRF token after signing in. `/api/v1/auth/me` returns active memberships. Signed-in users can list or revoke their sessions using `/api/v1/auth/sessions` and end the current session with `/api/v1/auth/logout`.
+
+Sessions expire after 30 minutes. The browser cookie uses `Secure`, `HttpOnly` and `SameSite=Lax`. The server stores a digest of the session identifier. `GET /api/v1/branches/{id}/vat-settings` requires the `X-Organization-Id` selector and an active Owner membership. The runtime database role needs the narrow schema and table grants used by the application and must be subject to row-level security.
+
+The PostgreSQL integration tests expect a disposable loopback database named `smartbiz_p07_test`, owned by `p07_owner`, with a separate login role named `p07_runtime`. Set `SMARTBIZ_P07_TEST_JDBC_URL` to its loopback JDBC URL and run `mvnw.cmd -B -ntp verify` from `apps/api`. The suite applies the four migrations and creates its own fixtures. The default build runs the foundation tests and skips this suite when the test database URL is absent.
+
+Next.js authentication routing, registration, email verification, password reset, Google sign-in, invitations, identity throttling and deployed cookie behavior remain follow-on work.

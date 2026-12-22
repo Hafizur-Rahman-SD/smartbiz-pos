@@ -1,4 +1,7 @@
 spring:
+  mvc:
+    problemdetails:
+      enabled: true
   datasource:
     hikari:
       maximum-pool-size: 5
@@ -13,6 +16,16 @@ spring:
     baseline-on-migrate: false
     validate-migration-naming: true
     placeholder-replacement: false
+
+server:
+  servlet:
+    session:
+      timeout: 30m
+      tracking-modes: cookie
+      cookie:
+        secure: true
+        http-only: true
+        same-site: lax
 
 management:
   endpoint:
